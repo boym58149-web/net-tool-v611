@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PHANTOM FLOOD v7.0</title>
+  <link rel="stylesheet" href="cyberpunk.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="glitch" data-text="PHANTOM FLOOD v7.0">PHANTOM FLOOD v7.0</h1>
+    <p class="subtitle">NEXUS CYBERPUNK EDITION</p>
+
+    <div class="auth-box" id="authBox">
+      <input type="text" id="key" placeholder="ENTER 12-DIGIT KEY" />
+      <button onclick="auth()">ACTIVATE</button>
+      <p id="authMsg"></p>
+    </div>
+
+    <div class="attack-panel" id="attackPanel" style="display:none">
+      <input type="text" id="target" placeholder="TARGET IP" />
+      <input type="number" id="port" placeholder="PORT (80)" value="80" />
+      <input type="number" id="duration" placeholder="DURATION (60s)" value="60" />
+      <select id="method">
+        <option>UDP</option>
+        <option>DNS</option>
+        <option>NTP</option>
+        <option>SSDP</option>
+      </select>
+      <button onclick="launch()">FLOOD</button>
+      <p id="attackMsg"></p>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

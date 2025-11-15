@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Roboto+Mono&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0a0a0a;
+  color: #0ff;
+  font-family: 'Roboto Mono', monospace;
+  overflow: hidden;
+}
+.container {
+  max-width: 800px; margin: 50px auto; padding: 20px;
+  background: rgba(0, 20, 40, 0.8);
+  border: 2px solid #0ff;
+  box-shadow: 0 0 30px #0ff, 0 0 60px #f0f;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+}
+.container::before {
+  content: ''; position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%; background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,255,255,0.03) 10px, rgba(0,255,255,0.03) 20px);
+  animation: scan 10s linear infinite;
+}
+@keyframes scan { 0% { transform: translate(0,0); } 100% { transform: translate(50%,50%); } }
+
+h1.glitch {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem; text-align: center; margin: 20px 0;
+  color: #0ff; text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+  animation: glitch 2s infinite;
+}
+@keyframes glitch {
+  0%, 100% { text-shadow: 0 0 10px #0ff; }
+  50% { text-shadow: 5px 0 10px #f0f, -5px 0 10px #0f0; }
+}
+
+input, select, button {
+  width: 100%; margin: 10px 0; padding: 12px;
+  background: #111; border: 1px solid #0ff; color: #0ff;
+  font-family: 'Roboto Mono'; text-transform: uppercase;
+}
+button {
+  background: linear-gradient(45deg, #0ff, #f0f);
+  color: #000; font-weight: bold; cursor: pointer;
+  transition: all 0.3s;
+}
+button:hover {
+  box-shadow: 0 0 20px #0ff, 0 0 40px #f0f;
+  transform: scale(1.05);
+}
+
+.status {
+  margin-top: 20px; padding: 15px;
+  background: rgba(0,0,0,0.7); border: 1px solid #0f0;
+  height: 200px; overflow-y: auto; color: #0f0;
+}
